@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureSync - Add Account</title>
+
+    <link rel="icon" href="icons/logo-w.png" type="image/png" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .add-account-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            padding: 20px;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: black;
+        }
+
+        .input-field {
+            width: 100%;
+            max-width: 280px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .input-field input,
+        .input-field select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .input-field img {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            width: 100%;
+            max-width: 280px;
+            padding: 12px;
+            background: #1877f2;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .add-btn:hover {
+            background: #145dd1;
+        }
+
+        .dasboard-link {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #1877f2;
+            text-decoration: none;
+        }
+
+        .dasboard-link:hover {
+            text-decoration: underline;
+            color: #145dd1;
+        }
+    </style>
+</head>
+<body onload="initApp()">
+    <div class="add-account-container">
+        <div class="title">Add New Account</div>
+
+        <div class="input-field">
+            <input type="text" id="accountName" placeholder="Account Name (e.g. Facebook)" />
+        </div>
+
+        <div class="input-field">
+            <input type="text" id="username" placeholder="Account Username" />
+        </div>
+
+        <div class="input-field">
+            <input type="password" id="password" placeholder="Account Password" />
+            <img src="https://img.icons8.com/material-rounded/50/hide.png" alt="Toggle" onclick="togglePassword(this)" />
+        </div>
+
+        <div class="input-field">
+            <input type="password" id="confirmPassword" placeholder="Confirm Account Password" />
+            <img src="https://img.icons8.com/material-rounded/50/hide.png" alt="Toggle" onclick="togglePassword(this)" />
+        </div>
+
+        <div class="input-field">
+            <select id="categoryDropdown">
+                <option value="Default">Select account category</option>
+            </select>
+        </div>
+
+        <button class="add-btn" onclick="addAccount()">Add Account</button>
+        <a class="dasboard-link" href="main.html">Back to Dashboard</a>
+    </div>
+
+    <script type="text/javascript" src="eel.js"></script>
+    <script type="text/javascript" src="main.js"></script>
+</body>
+</html>

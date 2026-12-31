@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureSync - Signup</title>
+
+    <link rel="icon" href="icons/logo-w.png" type="image/png" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .signup-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            padding: 20px;
+        }
+
+        .logo img {
+            width: 100px;
+            height: 100px;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: black;
+        }
+
+        .tagline {
+            font-size: 14px;
+            text-align: center;
+            color: #606770;
+            margin-bottom: 25px;
+        }
+
+        .input-field {
+            width: 100%;
+            max-width: 280px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 12px 40px 12px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .input-field img {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .signup-btn {
+            width: 100%;
+            max-width: 280px;
+            padding: 12px;
+            background: #1877f2;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .signupbtn:hover {
+            background: #145dd1;
+        }
+
+        .login-label {
+            font-size: 14px;
+            color: #606770;
+        }
+
+        .login-link {
+            color: #1877f2;
+            text-decoration: none;
+            margin-left: 5px;
+        }
+
+        .login-link:hover {
+            color: #145dd1;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="logo">
+            <img src="icons/logo-b.png" alt="Logo" />
+        </div>
+        <div class="title">SecureSync</div>
+        <div class="tagline">Create your account to protect what matters most</div>
+
+        <div class="input-field">
+            <input type="text" id="username" placeholder="Username" />
+        </div>
+
+        <div class="input-field">
+            <input type="text" id="email" placeholder="Email" />
+        </div>
+
+        <div class="input-field">
+            <input type="password" id="password" placeholder="Password" />
+            <img src="https://img.icons8.com/material-rounded/50/hide.png" alt="Toggle" onclick="togglePassword(this)" />
+        </div>
+
+        <div class="input-field">
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" />
+            <img src="https://img.icons8.com/material-rounded/50/hide.png" alt="Toggle" onclick="togglePassword(this)" />
+        </div>
+
+        <button class="signup-btn" onclick="signup()">Sign Up</button>
+
+        <div class="login-label">
+            <span>Have an account?</span>
+            <a href="log_in.html" class="login-link">Log In</a>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="eel.js"></script>
+    <script type="text/javascript" src="main.js"></script>
+</body>
+</html>

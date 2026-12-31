@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SecureSync - Dashboard</title>
+
+    <link rel="icon" href="icons/logo-w.png" type="image/png" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .dashboard-container,
+        .search-container,
+        .account-container,
+        .settings-container {
+            display: none;
+            flex-direction: column;
+            height: 100vh;
+            padding: 20px;
+            padding-bottom: 60px;
+        }
+
+        .header, .footer {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-container {
+            .category-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+                margin-bottom: 24px;
+
+                .category-item {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    padding: 10px;
+                    border-radius: 16px;
+                    background: #fff;
+                    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+
+                    img {
+                        width: 40px;
+                        height: 40px;
+                        margin-bottom: 8px;
+                    }
+
+                    span {
+                        text-align: center;
+                    }
+                }
+
+                .category-item:hover {
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                    background-color: #f0f4ff;
+                    transform: translateY(-2px);
+                }
+            }
+
+            .activity-list {
+                gap: 16px;
+                margin-bottom: 24px;
+
+                .activity-item {
+                    padding: 10px;
+
+                    .activity-info {
+                        float: right;
+                    }
+                }
+            }
+
+            .space {
+                flex-grow: 1;
+            }
+
+            .btn {
+                padding: 12px;
+                background: #1877f2;
+                color: white;
+                font-weight: bold;
+                border: none;
+                border-radius: 6px;
+                font-size: 16px;
+                cursor: pointer;
+                margin-bottom: 20px;
+                width: 100%;
+            }
+
+            .btn:hover {
+                background: #145dd1;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+
+            .modal-content {
+                background-color: #fff;
+                margin: 10% auto;
+                padding: 20px;
+                width: 80%;
+                max-width: 400px;
+                border-radius: 10px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+                text-align: center;
+
+                h2 {
+                    margin-bottom: 20px;
+                }
+                
+                .close {
+                    float: right;
+                    font-size: 28px;
+                    cursor: pointer;
+                }
+
+                .input-field {
+                    width: 100%;
+                    max-width: 400px;
+                    margin-bottom: 15px;
+                    position: relative;
+
+                    input {
+                        width: 100%;
+                        padding: 12px 40px 12px 12px;
+                        border: 1px solid #ccc;
+                        border-radius: 6px;
+                        font-size: 14px;
+                    }
+                }
+
+                .btn {
+                    padding: 12px;
+                    background: #1877f2;
+                    color: white;
+                    font-weight: bold;
+                    border: none;
+                    border-radius: 6px;
+                    font-size: 16px;
+                    cursor: pointer;
+                    width: 100%;
+                }
+
+                .btn:hover {
+                    background: #145dd1;
+                }
+            }
+        }
+
+        .search-content {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 480px;
+
+            .search-bar-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                width: 100%;
+
+                .search-bar {
+                    flex: 1;
+                    padding: 12px 16px;
+                    border: 1px solid #ccc;
+                    border-radius: 12px;
+                    font-size: 16px;
+                    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+                    transition: border 0.2s ease;
+                }
+
+                .search-bar:focus {
+                    outline: none;
+                    border-color: #1877f2;
+                    box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
+                }
+
+                .search-btn {
+                    padding: 10px 14px;
+                    border: none;
+                    background: #1877f2;
+                    border-radius: 12px;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: background 0.2s ease;
+
+                    img {
+                        width: 20px;
+                        height: 20px;
+                        filter: brightness(0) invert(1);
+                    }
+                }
+
+                .search-btn:hover {
+                    background: #145dd1;
+                }
+
+                .autocomplete-list {
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    width: 100%;
+                    background: white;
+                    border: 1px solid #ccc;
+                    border-top: none;
+                    border-radius: 0 0 8px 8px;
+                    z-index: 1000;
+                    max-height: 200px;
+                    overflow-y: auto;
+                    list-style: none;
+                    margin: 0;
+                    padding: 0;
+
+                    .autocomplete-item {
+                        padding: 10px 15px;
+                        cursor: pointer;
+                    }
+
+                    .autocomplete-item:hover {
+                        background-color: #f0f0f0;
+                    }
+                }
+            }
+
+            .content-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 16px;
+                border-radius: 16px;
+                background: #fff;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+                transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+                cursor: pointer;
+
+                img {
+                    width: 40px;
+                    height: 40px;
+                }
+
+                h3 {
+                    margin: 0;
+                }
+            }
+
+            .content-item:hover {
+                background: #f5f9ff;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+
+            .modal-content {
+                display: flex;
+                flex-direction: column;
+                background: #fff;
+                padding: 20px;
+                width: 90%;
+                max-height: 80vh;
+                overflow-y: auto;
+                border-radius: 12px;
+                box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+
+                h2 {
+                    margin-bottom: 16px;
+                    font-size: 1.5rem;
+                }
+
+                .account-box {
+                    border: 1px solid #ccc;
+                    margin: 0 10px 10px 10px;
+                    padding: 10px;
+                    border-radius: 6px;
+                    background: #f9f9f9;
+
+                    h3 {
+                        margin-bottom: 12px;
+                        color: #333;
+                    }
+
+                    .account-table {
+                        display: grid;
+                        grid-template-columns: 1fr 2fr;
+                        gap: 1rem;
+
+                        .label {
+                            font-weight: bold;
+                            color: #444;
+                        }
+
+                        span {
+                              color: #333;
+                        }
+
+                        .password-cell {
+                            display: flex;
+                            align-items: center;
+                            gap: 16px;
+
+                            .toggle-password {
+                                margin-bottom: 8px;
+                                width: 20px;
+                                height: 20px;
+                                cursor: pointer;
+                            }
+                        }
+                    }
+                }
+
+                .close-modal {
+                    margin-top: 16px;
+                    background: #007bff;
+                    color: #fff;
+                    border: none;
+                    padding: 8px 16px;
+                    border-radius: 5px;
+                    cursor: pointer;
+                    transition: background 0.3s ease;
+
+                    &:hover {
+                        background: #0056b3;
+                    }
+                }
+            }
+        }
+
+        .account-content {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 480px;
+
+            .content-item {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                padding: 16px;
+                border-radius: 16px;
+                background: #fff;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+
+                h3 {
+                    margin-bottom: 8px;
+                }
+
+                .content-grid {
+                    display: grid;
+                    grid-template-columns: 1fr 2fr;
+                    gap: 10px 10px;
+                }
+
+                .danger-text {
+                    color: red;
+                }
+
+                .account-btn {
+                    padding: 12px;
+                    background: #1877f2;
+                    color: white;
+                    font-weight: bold;
+                    border: none;
+                    border-radius: 6px;
+                    font-size: 16px;
+                    cursor: pointer;
+                    width: 100%;
+                }
+
+                .account-btn:hover {
+                    background: #145dd1;
+                }
+            }
+        }
+
+        .settings-content {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 480px;
+
+            .content-item {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                padding: 16px;
+                border-radius: 16px;
+                background: #fff;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+
+                h3 {
+                    margin-bottom: 8px;
+                }
+
+                .input-field {
+                    width: 100%;
+
+                    input {
+                        width: 100%;
+                        padding: 12px 40px 12px 12px;
+                        border: 1px solid #ccc;
+                        border-radius: 6px;
+                        font-size: 14px;
+                    }
+                }
+
+                .settings-btn {
+                    padding: 12px;
+                    background: #1877f2;
+                    color: white;
+                    font-weight: bold;
+                    border: none;
+                    border-radius: 6px;
+                    font-size: 16px;
+                    cursor: pointer;
+                    width: 100%;
+                }
+
+                .settings-btn:hover {
+                    background: #145dd1;
+                }
+
+                .toggle-label {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    font-size: 14px;
+                }
+
+                .danger-text {
+                    color: red;
+                }
+
+                .danger-btn {
+                    background: red;
+                }
+
+                .danger-btn:hover {
+                    background: #c40000;
+                }
+
+                .link-label {
+                    color: #1877f2;
+                    text-decoration: none;
+                    margin-bottom: 20px;
+                }
+
+                .link-label:hover {
+                    color: #145dd1;
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #ccc;
+            z-index: 1000;
+
+            .nav-icon {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                font-size: 10px;
+                color: #606770;
+                cursor: pointer;
+
+                img {
+                    width: 24px;
+                    height: 24px;
+                    margin-bottom: 2px;
+                }
+            }
+
+            .nav-icon:hover {
+                color: #1877f2;
+            }
+
+            .nav-icon:hover img {
+                filter: brightness(0) saturate(100%) invert(29%) sepia(94%) saturate(1595%) hue-rotate(202deg) brightness(96%) contrast(97%);
+            }
+
+            .nav-icon.active {
+                color: #1877f2;
+            }
+
+            .nav-icon.active img {
+                filter: brightness(0) saturate(100%) invert(29%) sepia(94%) saturate(1595%) hue-rotate(202deg) brightness(96%) contrast(97%);
+            }
+        }
+    </style>
+</head>
+<body onload="initApp()">
+    <div class="dashboard-container" id="dashboard">
+        <div class="header">Dashboard</div>
+        <div class="category-grid">
+            <!-- <div class="category-item">
+                <img src="https://img.icons8.com/fluency/48/mail--v1.png" alt="Email" />
+                <span>Email</span>
+            </div>
+            <div class="category-item">
+                <img src="https://img.icons8.com/fluency/48/facebook-new.png" alt="Socials" />
+                <span>Socials</span>
+            </div>
+            <div class="category-item">
+                <img src="https://img.icons8.com/fluency/48/merchant-account.png" alt="Banking" />
+                <span>Banking</span>
+            </div>
+            <div class="category-item">
+                <img src="https://img.icons8.com/fluency/48/shopping-cart-loaded--v1.png" alt="Shopping" />
+                <span>Shopping</span>
+            </div> -->
+            <div class="category-item" onclick="openModal()" >
+                <img src="https://img.icons8.com/fluency/48/add--v1.png" alt="Add Category" />
+                <span>Add Category</span>
+            </div>
+        </div>
+
+        <div class="footer">Activity</div>
+        <div class="activity-list">
+            <div class="activity-item">No notifications at the moment<span class="activity-info">Just now</span></div>
+        </div>
+
+        <div class="space"></div>
+
+        <button class="btn" onclick="window.location.href = 'add_account.html';" style="display: none;">Add Account</button>
+    </div>
+
+    <div id="addCategoryModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Add New Category</h2>
+
+            <div class="input-field">
+                <input type="text" id="newCategoryName" placeholder="Category name" />
+            </div>
+
+            <div class="input-field">
+                <input type="text" id="newCategoryIcon" placeholder="Icon URL (optional)" />
+            </div>
+            <button class="btn" onclick="addNewCategory()">Add Category</button>
+        </div>
+    </div>
+
+    <div class="search-container" id="search">
+        <div class="header">Search</div>
+
+        <div class="search-content">
+            <div class="search-bar-wrapper">
+                <input type="text" class="search-bar" placeholder="Search accounts or categories..." />
+                <button class="search-btn">
+                    <img src="https://img.icons8.com/ios-filled/24/search--v1.png" alt="Search" />
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="accountModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>Accounts in this category</h2>
+            <div id="accountList"></div>
+        </div>
+    </div>
+
+    <div class="account-container" id="account">
+        <div class="header">Account Details</div>
+        
+        <div class="account-content">
+            <div class="content-item">
+                <h3>Master Account Details</h3>
+                <div class="content-grid">
+                    <p>Username:</p>
+                    <p id="masterUser"></p>
+                    <p>Email:</p>
+                    <p id="masterEmail"></p>
+                </div>
+            </div>
+            <div class="content-item" id="verifyEmail" style="display: none;">
+                <h3 class="danger-text">⚠️ EMAIL VERIFICATION PENDING!</h3>
+                <p>Verify your email to access all features.</p>
+                <button class="account-btn" onclick="window.location.href = 'email_verification.html';">Verify Email</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="settings-container" id="settings">
+        <div class="header">Settings</div>
+        
+        <div class="settings-content">
+            <div class="content-item">
+                <h3>Change Email</h3>
+                <p>Update your master account email address.</p>
+                <div class="input-field">
+                    <input type="email" id="newEmail" placeholder="Enter new email">
+                </div>
+                <button class="settings-btn" onclick="changeEmail()">Change Email</button>
+            </div>
+
+            <div class="content-item">
+                <h3>Change Password</h3>
+                <p>Update your password using email verification.</p>
+                <button class="settings-btn" onclick="changePassword()">Change Password</button>
+            </div>
+
+            <div class="content-item">
+                <h3>Multi-Factor Authentication</h3>
+                <p>Enhance your account security with an extra layer.</p>
+                <label class="toggle-label">
+                    <input type="checkbox" id="mfaToggle" onchange="toggleMFA()" />
+                    Enable MFA
+                </label>
+            </div>
+
+            <div class="content-item">
+                <h3>Log Out</h3>
+                <p>Sign out of your SecureSync session.</p>
+                <button class="settings-btn" onclick="logout()">Log Out</button>
+            </div>
+
+            <div class="content-item">
+                <h3>Delete Account</h3>
+                <p class="danger-text">Permanently delete your SecureSync account.</p>
+                <button class="settings-btn danger-btn" onclick="deleteAccount()">Delete Account</button>
+            </div>
+
+            <div class="content-item">
+                <h3>SecureSync Legal Guidelines</h3>
+                <h4><a href="terms_and_conditions.html" class="link-label">Terms & Conditions</a></h4>
+                <p>Please read and accept our Terms and Conditions before using SecureSync. Your continued use of the app implies agreement with these terms.</p><br>
+                <h4><a href="privacy_policy.html" class="link-label">Privacy Policy</a></h4>
+                <p>Learn how SecureSync collects, uses, and protects your data. We are committed to maintaining your privacy and safeguarding your information.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-icon active" onclick="navigate('dashboard')" id="nav-dashboard">
+            <img src="https://img.icons8.com/material-rounded/24/dashboard-layout.png" alt="Dashboard" />
+            <span>Dashboard</span>
+        </div>
+        <div class="nav-icon" onclick="navigate('search')" id="nav-search">
+            <img src="https://img.icons8.com/material-rounded/24/search.png" alt="Search" />
+            <span>Search</span>
+        </div>
+        <div class="nav-icon" onclick="navigate('account')" id="nav-account">
+            <img src="https://img.icons8.com/material-rounded/24/user-male-circle.png" alt="Account" />
+            <span>Account</span>
+        </div>
+        <div class="nav-icon" onclick="navigate('settings')" id="nav-settings">
+            <img src="https://img.icons8.com/material-rounded/24/settings.png" alt="Settings" />
+            <span>Settings</span>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="eel.js"></script>
+    <script type="text/javascript" src="main.js"></script>
+</body>
+</html>
